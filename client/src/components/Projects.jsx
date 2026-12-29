@@ -3,6 +3,7 @@ import { ProjectCard } from './ProjectCard';
 
 const categories = ['All', 'Web Development', 'AI / ML', 'Data Science', 'IoT'];
 
+// Leave github or liveDemo empty to hide that button.
 const projects = [
   {
     _id: "66b8c0010000000000000001",
@@ -21,8 +22,8 @@ const projects = [
       "Admin management",
       "Search and organization of study materials"
     ],
-    github: "https://github.com/Arya99-as",
-    liveDemo: "#",
+    github: "",
+    liveDemo: "",
     category: "Web Development"
   },
   {
@@ -42,8 +43,8 @@ const projects = [
       "Security alerts",
       "Monitoring dashboard"
     ],
-    github: "https://github.com/Arya99-as",
-    liveDemo: "#",
+    github: "",
+    liveDemo: "",
     category: "AI / ML"
   },
   {
@@ -62,8 +63,8 @@ const projects = [
       "Growth analytics",
       "Social media intelligence"
     ],
-    github: "https://github.com/Arya99-as",
-    liveDemo: "#",
+    github: "",
+    liveDemo: "",
     category: "AI / ML"
   },
   {
@@ -82,8 +83,8 @@ const projects = [
       "Automated analysis",
       "Error detection"
     ],
-    github: "https://github.com/Arya99-as",
-    liveDemo: "#",
+    github: "",
+    liveDemo: "",
     category: "AI / ML"
   },
   {
@@ -102,8 +103,8 @@ const projects = [
       "Admin monitoring",
       "Route management"
     ],
-    github: "https://github.com/Arya99-as",
-    liveDemo: "#",
+    github: "https://github.com/Arya99-as/smart-college-transport",
+    liveDemo: "",
     category: "IoT"
   },
   {
@@ -121,8 +122,8 @@ const projects = [
       "AI-based insights",
       "Environmental monitoring"
     ],
-    github: "https://github.com/Arya99-as",
-    liveDemo: "#",
+    github: "",
+    liveDemo: "",
     category: "Data Science"
   }
 ];
