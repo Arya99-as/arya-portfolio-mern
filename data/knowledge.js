@@ -55,7 +55,7 @@ window.aryaKnowledgeBase = [
   {
     intent: "contact",
     keywords: ["contact", "email", "phone", "number", "github", "linkedin", "instagram", "reach", "hire", "resume", "pdf"],
-    reply: "You can reach Arya via:\n• Email: sutararya.6336@gmail.com\n• GitHub: github.com/Arya99-as\n• LinkedIn: linkedin.com/in/arya-sutar-6244942b1\n• Instagram: instagram.com/aryasutar_\n• Resume: assets/resume/Arya_Sutar_Resume.pdf",
+    reply: "You can reach Arya via:\n• Email: sutararya.6336@gmail.com\n• GitHub: github.com/Arya99-as\n• LinkedIn: linkedin.com/in/arya-sutar-6244942b1\n• Instagram: instagram.com/_aryasutar__\n• Resume: assets/resume/Arya_Sutar_Resume.pdf",
     actionText: "Jump to Contact Form",
     actionTarget: "#contact"
   }

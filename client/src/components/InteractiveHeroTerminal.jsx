@@ -108,7 +108,7 @@ export function InteractiveHeroTerminal({ isOpen, onClose }) {
       case 'contact':
         responseLines = [
           { type: 'info', text: 'Contact & Links:' },
-          { type: 'list', text: 'Email: sutararya.6336@gmail.com\nGitHub: https://github.com/Arya99-as\nLinkedIn: https://linkedin.com/in/arya-sutar-6244942b1\nInstagram: @aryasutar_' }
+          { type: 'list', text: 'Email: sutararya.6336@gmail.com\nGitHub: https://github.com/Arya99-as\nLinkedIn: https://linkedin.com/in/arya-sutar-6244942b1\nInstagram: @_aryasutar__' }
         ];
         break;
 

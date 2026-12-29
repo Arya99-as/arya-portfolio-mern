@@ -209,7 +209,7 @@ export function Contact() {
                 <span className="detail-icon">📸</span>
                 <div className="detail-content">
                   <span className="detail-label">Instagram</span>
-                  <a href="https://www.instagram.com/aryasutar_" target="_blank" rel="noopener noreferrer" className="detail-link">instagram.com/aryasutar_</a>
+                  <a href="https://www.instagram.com/_aryasutar__/" target="_blank" rel="noopener noreferrer" className="detail-link">instagram.com/_aryasutar__</a>
                 </div>
               </div>
 
