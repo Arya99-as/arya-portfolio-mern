@@ -16,7 +16,7 @@ export const protectAdmin = async (req, res, next) => {
   }
 
   try {
-    const jwtSecret = process.env.JWT_SECRET || 'arya_sutar_jwt_private_key_secure_2026';
+    const jwtSecret = process.env.JWT_SECRET;
     const decoded = jwt.verify(token, jwtSecret);
 
     try {

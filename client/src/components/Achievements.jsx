@@ -1,36 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import { fetchAchievements } from '../services/api';
-import { achievementsData as fallbackAchievements } from '../data/achievements';
+import React from 'react';
+import { achievementsData as achievements } from '../data/achievements';
 
 export function Achievements() {
-  const [achievements, setAchievements] = useState(fallbackAchievements);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadAchievements() {
-      try {
-        const data = await fetchAchievements();
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          setAchievements(data);
-        }
-      } catch (err) {
-        console.warn('Using fallback achievements data:', err);
-      }
-    }
-
-    loadAchievements();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
   return (
     <section className="achievements-section section-padding" id="achievements">
       <div className="container">
         
-        <div className="section-eyebrow">/* wins.txt (Served via Express API) */</div>
+        <div className="section-eyebrow">/* wins.txt */</div>
         <h2 className="section-title">Achievements &amp; Honors</h2>
         <p className="section-subtitle">Recognition for hackathon wins, project innovation, and competitive technical showcases.</p>
 

@@ -6,7 +6,7 @@ import { Project } from '../models/Project.js';
 import { inMemoryAdmin } from '../config/initAdmin.js';
 
 const generateToken = (id, email) => {
-  const secret = process.env.JWT_SECRET || 'arya_sutar_jwt_private_key_secure_2026';
+  const secret = process.env.JWT_SECRET;
   return jwt.sign({ id, email, role: 'OWNER' }, secret, {
     expiresIn: '24h'
   });

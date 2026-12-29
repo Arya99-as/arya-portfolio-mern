@@ -14,43 +14,40 @@ Preserves 100% of the original **IDE / Terminal aesthetic**, design tokens, and 
 4. **MongoDB (Database)**: Stores document collections for `projects`, `achievements`, `galleries`, `contacts`, and `admins`.
 5. **Mongoose (ODM)**: Provides strict schema definition, field validation, and database query methods.
 6. **REST API**: Connects the React client with the Express backend using standardized JSON endpoints (`/api/projects`, `/api/achievements`, `/api/gallery`, `/api/contact`, `/api/stats`).
-7. **Contact Form Submission**: Validates user inputs (name, email, subject, message) and persists entries directly into MongoDB.
-8. **Dynamic Content Fetching**: Projects and Achievements are fetched dynamically from MongoDB REST endpoints with seamless fallbacks.
+7. **Contact Form Submission**: On the live site, a Vercel function validates the message and Google Apps Script saves it in a Google Sheet and sends an email.
+8. **Content**: The live site shows the projects and achievements built into the React code (`Projects.jsx`, `data/achievements.js`).
 9. **Dynamic Portfolio Statistics**: Calculated directly from MongoDB document counts (`Project.countDocuments()`, `Achievement.countDocuments()`, `Gallery.countDocuments()`, `Contact.countDocuments()`).
 10. **Environment Variables**: `.env` protects database credentials (`MONGO_URI`), secret keys (`JWT_SECRET`), and server configuration (`PORT=5050`).
 
 ---
 
-## 🔒 Production Environment Variables Breakdown
+## 🚀 Live Setup: Vercel + Google Sheets
 
-### 1. Vercel — Frontend (Client)
-On Vercel, **ONLY** add this single frontend variable:
+The live site needs only the `client/` folder:
 
-| Key | Value | Notes |
-| :--- | :--- | :--- |
-| `VITE_API_URL` | `https://YOUR-RENDER-BACKEND-URL.onrender.com/api` | Points React to your Render Express backend |
-
-❌ **DO NOT ADD TO VERCEL**: `PORT`, `MONGO_URI`, `CLIENT_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `CONTACT_EMAIL`.
-
----
-
-### 2. Render — Backend (Server)
-On Render, add all your server-side environment variables:
-
-```env
-PORT=10000
-NODE_ENV=production
-MONGO_URI=mongodb+srv://arya_admin:<password>@portfolio-cluster.mongodb.net/portfolio_db?retryWrites=true&w=majority
-CLIENT_URL=https://your-vercel-site.vercel.app
-
-# SMTP Email Dispatch
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=sutararya.6336@gmail.com
-SMTP_PASSWORD=your_new_gmail_app_password
-CONTACT_EMAIL=sutararya.6336@gmail.com
+```text
+Visitor → React form → /api/contact (Vercel function) → Google Apps Script → row in your Sheet + email to you
 ```
+
+The Express and MongoDB code in `server/` is kept for study and is **not used by the live site**.
+
+### 1. Google Sheet
+1. Create a Sheet, then open **Extensions > Apps Script**.
+2. Replace the code with `google-apps-script/Code.gs` and save.
+3. Choose `setup` in the toolbar, click **Run** and allow access. Copy the secret from the log.
+4. **Deploy > New deployment > Web app**: execute as **Me**, access **Anyone**. Copy the URL ending in `/exec`.
+
+After changing the script, use **Deploy > Manage deployments > Edit > New version** so the URL stays the same.
+
+### 2. Vercel
+Import the repository with **Root Directory** set to `client` and add:
+
+| Key | Value |
+| :--- | :--- |
+| `APPS_SCRIPT_URL` | The `/exec` URL |
+| `APPS_SCRIPT_SECRET` | The secret printed by `setup` |
+
+Never commit these values or give them a `VITE_` prefix. Redeploy after changing them.
 
 ---
 
@@ -122,4 +119,10 @@ cd client
 npm install
 npm run dev
 ```
-Runs on `http://localhost:5173`.
+Runs on `http://localhost:5173`. The contact form needs the Vercel function, so it only works on the deployed site or with `npx vercel dev`.
+
+### 3. Run the contact form tests
+```bash
+cd client
+npm test
+```

@@ -4,11 +4,7 @@ const getTransporter = () => {
   const smtpHost = process.env.SMTP_HOST || process.env.MAIL_HOST || 'smtp.gmail.com';
   const smtpPort = Number(process.env.SMTP_PORT || process.env.MAIL_PORT) || 587;
   const smtpUser = (process.env.SMTP_USER || process.env.MAIL_USER || 'sutararya.6336@gmail.com').trim();
-  let smtpPassword = (process.env.SMTP_PASSWORD || process.env.MAIL_PASSWORD || 'qqsupuopzvkwglry').trim().replace(/["'\s]/g, '');
-
-  if (!smtpPassword || smtpPassword.toLowerCase().includes('your') || smtpPassword.toLowerCase().includes('placeholder')) {
-    smtpPassword = 'qqsupuopzvkwglry';
-  }
+  const smtpPassword = (process.env.SMTP_PASSWORD || process.env.MAIL_PASSWORD || '').trim().replace(/["'\s]/g, '');
 
   const isSecure = process.env.SMTP_SECURE === 'true' || smtpPort === 465;
 

@@ -16,7 +16,6 @@ import { Footer } from '../components/Footer';
 import { BackToTop } from '../components/BackToTop';
 import { ResumeModal } from '../components/ResumeModal';
 import { AskAryaBot } from '../components/AskAryaBot';
-import { AdminDashboard } from '../components/AdminDashboard';
 
 const sectionIds = [
   'hero',
@@ -34,21 +33,15 @@ export function Home() {
   const activeSection = useScrollSpy(sectionIds, 150);
   const revealContainerRef = useScrollReveal();
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
 
   const openResumeModal = () => setIsResumeModalOpen(true);
   const closeResumeModal = () => setIsResumeModalOpen(false);
-
-  const toggleAdmin = () => setIsAdminOpen((prev) => !prev);
-  const closeAdmin = () => setIsAdminOpen(false);
 
   return (
     <div ref={revealContainerRef}>
       <Navbar
         activeSection={activeSection}
         onOpenResumeModal={openResumeModal}
-        onToggleAdmin={toggleAdmin}
-        isAdminOpen={isAdminOpen}
       />
       
       <main>
@@ -67,8 +60,6 @@ export function Home() {
       <BackToTop />
       <ResumeModal isOpen={isResumeModalOpen} onClose={closeResumeModal} />
       <AskAryaBot />
-
-      {isAdminOpen && <AdminDashboard onClose={closeAdmin} />}
     </div>
   );
 }

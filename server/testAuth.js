@@ -5,7 +5,7 @@ async function testAuth() {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       email: 'sutararya.6336@gmail.com',
-      password: 'AryaSutarAdmin@2026!'
+      password: process.env.ADMIN_PASSWORD
     })
   });
 

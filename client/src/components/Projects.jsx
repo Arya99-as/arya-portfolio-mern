@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { fetchProjects } from '../services/api';
+import React, { useState } from 'react';
 import { ProjectCard } from './ProjectCard';
 
 const categories = ['All', 'Web Development', 'AI / ML', 'Data Science', 'IoT'];
 
-const fallbackProjects = [
+const projects = [
   {
     _id: "66b8c0010000000000000001",
     title: "STUDY BUDDY",
@@ -129,36 +128,7 @@ const fallbackProjects = [
 ];
 
 export function Projects() {
-  const [projects, setProjects] = useState(fallbackProjects);
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadProjects() {
-      try {
-        setLoading(true);
-        setError(null);
-        const data = await fetchProjects();
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          setProjects(data);
-        }
-      } catch (err) {
-        console.warn('API error fetching projects, using default projects:', err);
-        if (isMounted) setError(err.message || 'Could not connect to live API');
-      } finally {
-        if (isMounted) setLoading(false);
-      }
-    }
-
-    loadProjects();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   const filteredProjects = selectedCategory === 'All'
     ? projects
@@ -184,7 +154,7 @@ export function Projects() {
     <section className="projects-section section-padding" id="projects">
       <div className="container">
         
-        <div className="section-eyebrow">/* projects/ (Served via Express API) */</div>
+        <div className="section-eyebrow">/* projects/ */</div>
         <h2 className="section-title">Featured Projects</h2>
         <p className="section-subtitle">Real-world applications built for student collaboration, social content intelligence, AI vision, and IoT tracking.</p>
 
@@ -201,15 +171,7 @@ export function Projects() {
           ))}
         </div>
 
-        {loading ? (
-          <div className="loading-banner">
-            <span className="status-indicator"></span> Loading live projects from Express API...
-          </div>
-        ) : error && projects.length === 0 ? (
-          <div className="form-status error" style={{ display: 'block', textAlign: 'center', padding: '1.5rem' }}>
-            <p>{error}</p>
-          </div>
-        ) : filteredProjects.length === 0 ? (
+        {filteredProjects.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
             <p style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>No projects found under category "{selectedCategory}".</p>
             <button

@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { submitContactForm } from '../services/api';
 
+// contact_ref is a hidden spam trap: people never see it, bots fill it in.
+const emptyForm = { name: '', email: '', subject: '', message: '', contact_ref: '' };
+
 export function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  // Stays the same when a failed send is retried, so it is never saved twice.
+  const messageId = useRef(null);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({ message: '', type: '' });
   const [copied, setCopied] = useState(false);
@@ -23,6 +23,7 @@ export function Contact() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    messageId.current = null;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -43,17 +44,16 @@ export function Contact() {
     try {
       setLoading(true);
       setStatus({ message: '', type: '' });
-      const res = await submitContactForm(formData);
+      messageId.current ??= crypto.randomUUID();
+      const res = await submitContactForm({ ...formData, id: messageId.current });
+      messageId.current = null;
       setStatus({ message: res.message || 'Message sent successfully!', type: 'success' });
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setFormData(emptyForm);
     } catch (err) {
       console.warn('Contact API submission error:', err);
       setStatus({ message: err.message || 'Unable to send message. Please try again.', type: 'error' });
     } finally {
       setLoading(false);
-      setTimeout(() => {
-        setStatus({ message: '', type: '' });
-      }, 6000);
     }
   };
 
@@ -61,7 +61,7 @@ export function Contact() {
     <section className="contact-section section-padding alt-bg" id="contact">
       <div className="container">
         
-        <div className="section-eyebrow">/* contact.sh (Submits to Express API &amp; MongoDB) */</div>
+        <div className="section-eyebrow">/* contact.sh */</div>
         <h2 className="section-title">Get In Touch</h2>
         <p className="section-subtitle">Interested in placement opportunities, internships, or technical collaborations? Drop a message below!</p>
 
@@ -85,6 +85,8 @@ export function Contact() {
                   type="text"
                   id="name"
                   name="name"
+                  autoComplete="name"
+                  maxLength={100}
                   className="form-input"
                   placeholder="e.g. Recruiter / Collaborator"
                   value={formData.name}
@@ -99,6 +101,8 @@ export function Contact() {
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
+                  maxLength={254}
                   className="form-input"
                   placeholder="e.g. email@company.com"
                   value={formData.email}
@@ -113,6 +117,7 @@ export function Contact() {
                   type="text"
                   id="subject"
                   name="subject"
+                  maxLength={200}
                   className="form-input"
                   placeholder="e.g. Software Placement / Internship Offer"
                   value={formData.subject}
@@ -126,6 +131,7 @@ export function Contact() {
                 <textarea
                   id="message"
                   name="message"
+                  maxLength={5000}
                   className="form-input form-textarea"
                   rows="4"
                   placeholder="Type your message here..."
@@ -135,6 +141,19 @@ export function Contact() {
                 ></textarea>
               </div>
 
+              <div className="contact-ref" aria-hidden="true">
+                <label htmlFor="contact_ref">Leave this empty</label>
+                <input
+                  type="text"
+                  id="contact_ref"
+                  name="contact_ref"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.contact_ref}
+                  onChange={handleChange}
+                />
+              </div>
+
               <button type="submit" className="btn btn-primary btn-submit" disabled={loading}>
                 <span>{loading ? 'Sending...' : 'Send Message'}</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -142,7 +161,7 @@ export function Contact() {
 
               {/* Status Feedback Banner */}
               {status.message && (
-                <div className={`form-status ${status.type}`} style={{ display: 'block' }}>
+                <div role={status.type === 'error' ? 'alert' : 'status'} className={`form-status ${status.type}`} style={{ display: 'block' }}>
                   {status.message}
                 </div>
               )}

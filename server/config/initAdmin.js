@@ -5,7 +5,11 @@ export let inMemoryAdmin = null;
 
 export const initSingleOwnerAdmin = async () => {
   const adminEmail = (process.env.ADMIN_EMAIL || 'sutararya.6336@gmail.com').toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'AryaSutarAdmin@2026!';
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword) {
+    console.warn('[Admin Seed] ADMIN_PASSWORD is not set; admin account not initialized.');
+    return;
+  }
 
   const salt = await bcrypt.genSalt(10);
   const hashedPassword = await bcrypt.hash(adminPassword, salt);

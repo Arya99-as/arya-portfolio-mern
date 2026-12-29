@@ -1789,6 +1789,15 @@ img {
   box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.2);
 }
 
+/* Spam trap field, moved out of view */
+.contact-ref {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .form-textarea {
   resize: vertical;
   min-height: 110px;
@@ -1938,6 +1947,8 @@ img {
 }
 
 .direct-email-btn {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -2668,7 +2679,7 @@ img {
   .hero-container,
   .about-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
   }
 
